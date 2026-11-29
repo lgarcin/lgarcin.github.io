@@ -138,7 +138,7 @@ Supposons maintenant que $\dim\Ker v=2$. On se donne une base $(e_1,e_2)$ de $\K
 4 & 1 & -1\newline
 2 & 5 & -2\newline
 3 & 3 & 0
-\end{pmatrix}$. On calculde $\chi_A=(X+3)^3$. On voit que $\Ker(A-3I_3)=\vect\left(\begin{pmatrix}1\newline-1\newline0\end{pmatrix},\begin{pmatrix}1\newline0\newline1\end{pmatrix}\right)$. Notamment, $\dim\Ker(A-3I_3)=2$ de sorte que $A$ est semblable à $T=\begin{pmatrix}3&0&0\newline0&3&1\newline0&0&3\end{pmatrix}$. Posons $C_3=\begin{pmatrix}1\newline0\newline0\end{pmatrix}$, $C_2=(A-3I_3)C_3=\begin{pmatrix}1\newline2\newline3\end{pmatrix}$ et enfin $C_1=\begin{pmatrix}1\newline-1\newline0\end{pmatrix}$ qui appartient bien à $\Ker(A-3I_3)$ mais n'est pas colinéaire à $C_2$. Alors on a bien $A=PTP^{-1}$ en posant
+\end{pmatrix}$. On calcule $\chi_A=(X-3)^3$. On voit que $\Ker(A-3I_3)=\vect\left(\begin{pmatrix}1\newline-1\newline0\end{pmatrix},\begin{pmatrix}1\newline0\newline1\end{pmatrix}\right)$. Notamment, $\dim\Ker(A-3I_3)=2$ de sorte que $A$ est semblable à $T=\begin{pmatrix}3&0&0\newline0&3&1\newline0&0&3\end{pmatrix}$. Posons $C_3=\begin{pmatrix}1\newline0\newline0\end{pmatrix}$, $C_2=(A-3I_3)C_3=\begin{pmatrix}1\newline2\newline3\end{pmatrix}$ et enfin $C_1=\begin{pmatrix}1\newline-1\newline0\end{pmatrix}$ qui appartient bien à $\Ker(A-3I_3)$ mais n'est pas colinéaire à $C_2$. Alors on a bien $A=PTP^{-1}$ en posant
 
 $$
 P=\begin{pmatrix}C_1\mid C_2\mid C_3\end{pmatrix}=\begin{pmatrix}
