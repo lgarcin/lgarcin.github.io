@@ -7,6 +7,15 @@ On considère un endomorphisme $u$ d'un $\dK$-espace vectoriel $E$ de dimension 
 
 On propose des méthodes efficaces pour trouver une base de $E$ dans laquelle la matrice de $u$ admet une forme simple (une [forme normale de Jordan](https://fr.wikipedia.org/wiki/R%C3%A9duction_de_Jordan) si le polynôme caractéristique est scindé).
 
+On propose par démontrer un lemme.
+
+<a id="lemme"></a>
+**Lemme.** Soit $u\in\cL(E)$ et $(P,Q)\in\dK[X]^2$ tel que $(PQ)(u)=0$ et $P\pgcd Q=1$. Alors $\Im Q(u)=\Ker P(u)$.
+
+*Preuve.* Tout d'abord $P(u)\circ Q(u)=(PQ)(u)=0$ donc $\Im P(u)\subset\Ker Q(u)$. Comme $E$ est de dimension finie, on peut appliquer le théorème du rang : $\dim E=\dim\Im P(u)+\dim\Ker P(u)$. Mais comme $P\pgcd Q=1$, le lemme des noyaux donne : $E=\Ker P(u)\oplus\Ker Q(u)$. Ainsi $\dim E=\dim\Ker P(u)+\dim\Ker Q(u)$. Des deux égalités de dimension précédente, on obtient $\dim\Im P(u)=\dim\Ker Q(u)$. Puisqu'on sait que $\Im P(u)\subset\Ker Q(u)$, on a donc $\Im P(u)=\Ker Q(u)$.
+
+*Remarque.* On peut aussi conclure dans le cas où $E$ est de dimension quelconque. En effet, d'après le théorème de Bézout, il existe $(U,V)\in\dK[X]^2$ tel que $UP+VQ=1$. On a donc $P(u)\circ U(u)+V(u)\circ Q(u)=\ident_E$. Ainsi, en évaluant en $x\in\Ker Q(u)$, on obtient $x=P(u)\circ U(u)(x)\subset\Im P(u)$. Par conséquent, $\Ker Q(u)\circ\Im P(u)$.
+
 ## Réduction des endomorphismes en dimension 2
 
 On suppose ici que $\dim E=2$.
@@ -75,18 +84,18 @@ On considère le cas où $\chi_u=(X-\lambda)^2(X-\mu)$ avec $\lambda\neq\mu$. Re
 
 ---
 
-Si $\dim\Ker(u-\lambda\ident_E)=2$, alors $u$ est diagonalisable et il existe une base de $E$ formée de vecteurs propres de $u$ dans laquelle la matrice de $u$ est $\begin{pmatrix}\lambda&0&0\newline0&\lambda&0\newline0&0&\mu\end{pmatrix}$.
+Si $\dim\Ker(u-\lambda\ident_E)=2$, alors $u$ est diagonalisable et il existe une base $(e_1,e_2,e_3)$ de $E$ formée de vecteurs propres de $u$ dans laquelle la matrice de $u$ est $\begin{pmatrix}\lambda&0&0\newline0&\lambda&0\newline0&0&\mu\end{pmatrix}$. Comme il est plus facile de calculer une image qu'un noyau, on peut utiliser le [lemme](#lemme) établi au début. Comme $u$ est diagonalisable, son polynôme minimal $\pi_u$ est simplement scindé. Ainsi $\pi_u=(X-\lambda)(X-\mu)$. Comme il annule $u$, le [lemme](#lemme) montre que $\Ker(u-\lambda\ident_E)=\Im(u-\mu\ident_E)$ et que $\Ker(u-\mu\ident_E)=\Im(u-\lambda\ident_E)$. Ainsi, on peut choisir $e_1$, $e_2$ et $e_3$ de sorte que $\Im(u-\mu\ident_E)=\vect(e_1,e_2)$ et $\Im(u-\lambda\ident_E)=\vect(e_3)$
 
 **Exemple.** Soit $A=\begin{pmatrix}
 0  & 3  & 2 \newline
-2 & 5  & 2 \newline
+-2 & 5  & 2 \newline
 2  & -3 & 0
-\end{pmatrix}$. On calcule $\chi_A=(X-2)^2(X-1)$. On trouve $\Ker(A-2I_3)=\vect(C_1,C_2)$ avec $C_1=\begin{pmatrix}1\newline0\newline1\end{pmatrix}$ et $C_2=\begin{pmatrix}3\newline2\newline0\end{pmatrix}$ et $\Ker(A-I_3)=\vect(C_3)$ avec $C_3=\begin{pmatrix}1\newline1\newline-1\end{pmatrix}$. On a donc bien $A=PDP^{-1}$ avec
+\end{pmatrix}$. On calcule $\chi_A=(X-2)^2(X-1)$. On trouve $\Ker(A-2I_3)=\Im(A-I_3)=\vect(C_1,C_2)$ avec $C_1=\begin{pmatrix}-1\newline-2\newline2\end{pmatrix}$ et $C_2=\begin{pmatrix}3\newline4\newline-3\end{pmatrix}$ et $\Ker(A-I_3)=\Im(A-2I_3)=\vect(C_3)$ avec $C_3=\begin{pmatrix}1\newline1\newline-1\end{pmatrix}$. On a donc bien $A=PDP^{-1}$ avec
 
 $$
 D=\begin{pmatrix}2&0&0\newline0&2&0\newline0&0&1\end{pmatrix}
 \qquad\text{et}\qquad
-P=\begin{pmatrix}C_1\mid C_2\mid C_3\end{pmatrix}=\begin{pmatrix}1&3&1\newline0&2&1\newline1&0&-1\end{pmatrix}
+P=\begin{pmatrix}C_1\mid C_2\mid C_3\end{pmatrix}=\begin{pmatrix}-1&3&1\newline-2&4&1\newline2&-3&-1\end{pmatrix}
 $$
 
 ---
@@ -105,13 +114,7 @@ $$
 
 car $\Ker(u-\lambda\ident_E)\subset\Ker(u-\lambda\ident_E)^2=F$. Notamment, $\dim\Ker(v-\lambda\ident_F)=1$ et on peut utiliser le cas étudié [plus haut](#dim2-sp1) : il existe une base $(e_1,e_2)$ de $F$ dans laquelle la matrice de $v$ est $\begin{pmatrix}\lambda&1\newline0&\lambda\end{pmatrix}$. En notant $e_3$ un vecteur directeur de la droite $\Ker(u-\mu\ident_E)$, la matrice de $u$ dans la base $(e_1,e_2,e_3)$ est $\begin{pmatrix}\lambda&1&0\newline0&\lambda&0\newline0&0&\mu\end{pmatrix}$.
 
-Par contre, si l'on veut déterminer $e_1$ et $e_2$ comme il a été fait dans le cas étudié [plus haut](#dim2-sp1), il faut déterminer $F=\Ker(u-\lambda\ident_E)^2$. Pour cela, on peut remarquer que $(u-\lambda\ident_E)^2\circ(u-\mu\ident_E)=0$ de sorte que $\Im(u-\mu\ident_E)\subset F$. D'après le théorème du rang
-
-$$
-\dim\Im(u-\mu\ident_E)=\dim(E)-\dim\Ker(u-\lambda\ident_E)=\dim F
-$$
-
-Ainsi $F=\Im(u-\mu\ident_E)$. Comme indiqué [plus haut](#dim2-sp1), on choisit ensuite $e_2\in F\setminus\Ker(v-\la\ident_F)=F\setminus\Ker(u-\la\ident_E)$. En pratique, on peut choisir aléatoirement $e_2$ dans $F=\Im(u-\mu\ident_E)$. On pose ensuite $e_1=(v-\lambda\ident_F)(e_2)=(u-\lambda\ident_E)(e_2)$. La famille $(e_1,e_2)$ est donc bien une base de $F$ dans laquelle la matrice de $v$ est $\begin{pmatrix}\lambda&1\newline0&\lambda\end{pmatrix}$.
+Par contre, si l'on veut déterminer $e_1$ et $e_2$ comme il a été fait dans le cas étudié [plus haut](#dim2-sp1), il faut déterminer $F=\Ker(u-\lambda\ident_E)^2$. En utilisant le [lemme](#lemme), $F=\Im(u-\mu\ident_E)$. Comme indiqué [plus haut](#dim2-sp1), on choisit ensuite $e_2\in F\setminus\Ker(v-\la\ident_F)=F\setminus\Ker(u-\la\ident_E)$. En pratique, on peut choisir aléatoirement $e_2$ dans $F=\Im(u-\mu\ident_E)$. On pose ensuite $e_1=(v-\lambda\ident_F)(e_2)=(u-\lambda\ident_E)(e_2)$. La famille $(e_1,e_2)$ est donc bien une base de $F$ dans laquelle la matrice de $v$ est $\begin{pmatrix}\lambda&1\newline0&\lambda\end{pmatrix}$.
 
 **Exemple.** Soit $A=\begin{pmatrix}0&-3&-1\newline-1&2&1\newline-2&-3&1\end{pmatrix}$. On trouve $\chi_A=(X-2)^2(X+1)$ et on voit clairement que $\rg(A-2I_3)=2$ de sorte que $\dim\Ker(A-2I_3)=1$. Ainsi $A$ est semblable à $T=\begin{pmatrix}2&1&0\newline0&2&0\newline0&0&-1\end{pmatrix}$. On trouve ensuite $\Ker(A+I_3)=\vect(C_3)$ avec $C_3=\begin{pmatrix}1\newline0\newline1\end{pmatrix}$. Remarquons que la première colonne de $A+I_3$ est bien dans $\Im(A+I_3)$. On prend donc $C_2=\begin{pmatrix}1\newline-1\newline-2\end{pmatrix}$ puis $C_1=(A-2I_3)C_2=\begin{pmatrix}3\newline-3\newline3\end{pmatrix}$. On a alors bien $A=PTP^{-1}$ en posant
 
@@ -161,19 +164,7 @@ $$
 
 ### Cas $\chi_u=(X-\lambda)P$ et $P$ irréductible
 
-Lorsque $\dK=\dR$, $\chi_u$ peut être de la forme $(X-\lambda)P$ avec $P$ un polynôme unitaire irréductible de degré $2$. Comme $X-\lambda$ et $P$ sont premiers entre eux, on obtient avec le théorème de Cayley-Hamilton et le lemme des noyaux
-
-$$
-E=\Ker P(u)\oplus\Ker(u-\lambda\ident_E)
-$$
-
-De plus, $Q(u)\circ(u-\lambda\ident_E)=0$ donc $\Im(u-\lambda\ident_E)\subset\Ker(u-\lambda\ident_E)$. Mais d'après le théorème du rang,
-
-$$
-\dim\Im(u-\lambda\ident_E)=\dim E-\dim\Ker(u-\lambda\ident_E)=\dim\Ker P(u)
-$$
-
-Ainsi $\Im(u)=\Ker P(u)$. Comme $\Ker P(u)$ est stable par $u$, on peut considérer l'endomorphisme $v$ de $\Ker P(u)$ induit par $u$. Quitte à considérér la matrice de $u$ dans une base adaptée à la décomposition $E=\Ker P(u)\oplus\Ker(u-\lambda\ident_E)$, on montre que $\chi_v=P$. D'après un cas étudié [plus haut](#dim2-irreductible), en choissisant un vecteur non nul $e_1$ dans $\Ker P(u)=\Im u$ et en notant $e_2=u(e_1)$, $(e_1,e_2)$ est une base de $\Ker P(u)$ et la matrice de $v$ dans cette base est $\begin{pmatrix}0&-b\newline1&-a\end{pmatrix}$ si $P=X^2+aX+b$. Il suffit alors de se donner un vecteur directeur $e_3$ de la droite $\Ker(u-\lambda\ident_E)$ pour obtenir une base $(e_1,e_2,e_3)$ de $E$. La matrice de $u$ dans cette base est alors $\begin{pmatrix}0&-b&0\newline1&-a&0\newline0&0&\lambda\end{pmatrix}$.
+Lorsque $\dK=\dR$, $\chi_u$ peut être de la forme $(X-\lambda)P$ avec $P$ un polynôme unitaire irréductible de degré $2$. En utilisant le [lemme](#lemme), $\Im(u-\lambda\ident_E)=\Ker P(u)$. Comme $\Ker P(u)$ est stable par $u$, on peut considérer l'endomorphisme $v$ de $\Ker P(u)$ induit par $u$. Quitte à considérér la matrice de $u$ dans une base adaptée à la décomposition $E=\Ker P(u)\oplus\Ker(u-\lambda\ident_E)$, on montre que $\chi_v=P$. D'après un cas étudié [plus haut](#dim2-irreductible), en choissisant un vecteur non nul $e_1$ dans $\Ker P(u)=\Im (u-\lambda\ident_E)$ et en notant $e_2=u(e_1)$, $(e_1,e_2)$ est une base de $\Ker P(u)$ et la matrice de $v$ dans cette base est $\begin{pmatrix}0&-b\newline1&-a\end{pmatrix}$ si $P=X^2+aX+b$. Il suffit alors de se donner un vecteur directeur $e_3$ de la droite $\Ker(u-\lambda\ident_E)$ pour obtenir une base $(e_1,e_2,e_3)$ de $E$. La matrice de $u$ dans cette base est alors $\begin{pmatrix}0&-b&0\newline1&-a&0\newline0&0&\lambda\end{pmatrix}$.
 
 **Exemple.** Soit $A=\begin{pmatrix}
 5 & 6 & -3 \newline

@@ -11,7 +11,8 @@ window.MathJax = {
       cB: "\\mathcal{B}",
       cC: "\\mathcal{C}",
       cD: "\\mathcal{D}",
-      cM: "\\mathcal{M}",
+      cC: "\\mathcal{C}",
+      cL: "\\mathcal{L}",
       cP: "\\mathcal{P}",
       cT: "\\mathcal{T}",
       la: "\\lambda",
@@ -41,7 +42,8 @@ window.MathJax = {
       te: "\\theta",
       eps: "\\epsilon",
       si: "\\sigma",
-      un: "\\boldsymbol{1}"
+      un: "\\boldsymbol{1}",
+      pgcd: "\\wedge"
     },
     autoload: {
       color: [],
