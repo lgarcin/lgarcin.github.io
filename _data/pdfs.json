@@ -23,6 +23,10 @@
     {
       "path": "Interro06.pdf",
       "title": "Interrogation écrite n°06"
+    },
+    {
+      "path": "Interro07.pdf",
+      "title": "Interrogation écrite n°07"
     }
   ],
   "Colles": [
@@ -73,6 +77,10 @@
     {
       "path": "ProgColles12.pdf",
       "title": "Semaine du 14/12"
+    },
+    {
+      "path": "ProgColles13.pdf",
+      "title": "Semaine du 04/01"
     }
   ],
   "Formulaires": [
@@ -442,12 +450,18 @@
       "title": "Devoir à la maison n°13",
       "Enoncé": {
         "path": "DM13.pdf"
+      },
+      "Corrigé": {
+        "path": "DM13.corrige.pdf"
       }
     },
     {
       "title": "Devoir à la maison n°14",
       "Enoncé": {
         "path": "DM14.pdf"
+      },
+      "Corrigé": {
+        "path": "DM14.corrige.pdf"
       }
     }
   ],
@@ -650,6 +664,9 @@
       "title": "Topologie",
       "Enoncé": {
         "path": "TDTopologie.pdf"
+      },
+      "Corrigé": {
+        "path": "TDTopologie.corrige.pdf"
       }
     }
   ],
